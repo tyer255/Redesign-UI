@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1322" />
+      <stop offset="100%" stop-color="#05080f" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="jet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="4" />
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="18 12" />
+  <polygon points="256,64 282,174 434,264 434,296 292,262 284,358 344,404 344,428 256,396 168,428 168,404 228,358 220,262 78,296 78,264 230,174" fill="url(#jet)" />
+  <polygon points="256,112 269,182 256,220 243,182" fill="#0ea5e9" />
+  <rect x="234" y="384" width="14" height="36" rx="7" fill="url(#gold)" />
+  <rect x="264" y="384" width="14" height="36" rx="7" fill="url(#gold)" />
+</svg>

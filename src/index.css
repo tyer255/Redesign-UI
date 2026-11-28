@@ -1,0 +1,460 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #090d14;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    touch-action: none;
+  }
+}
+
+.font-display {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avionics HUD Theme Tokens (zero backdrop-blur over WebGL for peak FPS) */
+:root,
+.hud-theme-green {
+  --hud-primary: #34d399;
+  --hud-muted: rgba(52, 211, 153, 0.55);
+  --hud-surface: rgba(8, 16, 15, 0.78);
+  --hud-border: rgba(52, 211, 153, 0.36);
+}
+
+.hud-theme-amber {
+  --hud-primary: #f59e0b;
+  --hud-muted: rgba(245, 158, 11, 0.58);
+  --hud-surface: rgba(18, 13, 8, 0.8);
+  --hud-border: rgba(245, 158, 11, 0.38);
+}
+
+.hud-theme-cyan {
+  --hud-primary: #38bdf8;
+  --hud-muted: rgba(56, 189, 248, 0.58);
+  --hud-surface: rgba(8, 14, 22, 0.8);
+  --hud-border: rgba(56, 189, 248, 0.38);
+}
+
+.hud-text {
+  color: var(--hud-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.hud-box {
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+}
+
+.tactical-panel {
+  background: rgba(11, 15, 22, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+/* Custom Tactical Range Slider */
+input[type='range'].tac-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(148, 163, 184, 0.24);
+  height: 5px;
+  border-radius: 3px;
+  outline: none;
+  touch-action: pan-x;
+}
+
+input[type='range'].tac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #f59e0b;
+  border: 1.5px solid #fef3c7;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].tac-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #f59e0b;
+  border: 1.5px solid #fef3c7;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].tac-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+@media (pointer: coarse), (max-width: 1023px) {
+  input[type='range'].tac-slider {
+    height: 6px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  input[type='range'].tac-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  input[type='range'].tac-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Subtle Scrollbar + Explicit Mobile Touch Scroll Unlock */
+.tac-scroll {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tac-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tac-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.tac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 2px;
+}
+
+.tac-scroll-x {
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tac-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.pl-safe {
+  padding-left: max(0.625rem, env(safe-area-inset-left));
+}
+
+.pr-safe {
+  padding-right: max(0.625rem, env(safe-area-inset-right));
+}
+
+/* Cinematic Letterbox Transition */
+.cinema-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #040609;
+  z-index: 35;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-active .cinema-bar {
+  height: 8.5vh;
+}
+
+@keyframes warnBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+
+.warn-blink {
+  animation: warnBlink 0.34s infinite;
+}
+
+@keyframes weatherSnowFall {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate3d(8px, 26px, 0); opacity: 0.1; }
+}
+
+@keyframes weatherSandBlow {
+  0% { transform: translate3d(-24px, 0, 0); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: translate3d(68px, -3px, 0); opacity: 0; }
+}
+
+@keyframes weatherRainFall {
+  0% { transform: translate3d(0, -12px, 0) skewX(-14deg); opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { transform: translate3d(-8px, 28px, 0) skewX(-14deg); opacity: 0; }
+}
+
+@keyframes weatherStarTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.wx-snow-dot {
+  animation: weatherSnowFall 1.9s linear infinite;
+}
+
+.wx-sand-streak {
+  animation: weatherSandBlow 1.2s linear infinite;
+}
+
+.wx-rain-streak {
+  animation: weatherRainFall 0.75s linear infinite;
+}
+
+.wx-star {
+  animation: weatherStarTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes phoneRotateCycle {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  42%, 72% {
+    transform: rotate(-90deg);
+  }
+  90%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes radarSweepPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.rotate-phone-anim {
+  animation: phoneRotateCycle 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.rotate-radar-pulse {
+  animation: radarSweepPulse 2.4s ease-in-out infinite;
+}
+
+/* Military Aviation Beveled & Angled Trapezoid Navigation Chrome */
+.nav-trap-left {
+  clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
+}
+
+.nav-trap-mid-left {
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+}
+
+.nav-trap-center {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+
+.nav-trap-mid-right {
+  clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 10% 100%);
+}
+
+.nav-trap-right {
+  clip-path: polygon(0% 0%, 88% 0%, 100% 100%, 12% 100%);
+}
+
+.hud-top-bar {
+  background: linear-gradient(180deg, rgba(16, 26, 40, 0.95) 0%, rgba(9, 15, 24, 0.92) 100%);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.36);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.62);
+}
+
+.aviation-metal-text {
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 46%, #64748b 54%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.9));
+}
+
+/* Authentic Console/Mobile Aviation Game Buttons & Chamfered Feature Tiles */
+.game-chamfer-sm {
+  clip-path: polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px);
+}
+
+.game-chamfer-card {
+  clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+}
+
+.game-btn-gold {
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 48%, #b45309 100%);
+  border-top: 2px solid #fef9c3;
+  border-bottom: 2px solid #78350f;
+  color: #090d14;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.game-btn-gold:hover {
+  background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 50%, #d97706 100%);
+}
+
+.game-btn-teal {
+  background: linear-gradient(180deg, #1b6078 0%, #0f364a 52%, #071926 100%);
+  border-top: 2px solid rgba(103, 232, 249, 0.85);
+  border-bottom: 2px solid rgba(8, 51, 68, 0.95);
+  color: #f8fafc;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(165, 243, 252, 0.28);
+}
+
+.game-btn-teal:hover {
+  background: linear-gradient(180deg, #217491 0%, #14455e 52%, #0a2334 100%);
+}
+
+.game-tile-btn {
+  background: linear-gradient(180deg, rgba(19, 31, 48, 0.96) 0%, rgba(8, 14, 23, 0.96) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.game-tile-btn:hover {
+  border-color: rgba(251, 191, 36, 0.85);
+  background: linear-gradient(180deg, rgba(26, 42, 64, 0.98) 0%, rgba(12, 20, 32, 0.98) 100%);
+}
+
+/* ============================================================================
+   RESPONSIVE CSS GRID SYSTEM FOR LANDSCAPE GARAGE & AVIATION UI PANELS
+   Prevents element overlaps and enforces proportional spacing across viewports
+   ============================================================================ */
+.landscape-screen-grid {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(0.25rem, 1vh, 0.625rem);
+}
+
+.hud-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: clamp(0.375rem, 1.25vw, 0.875rem);
+}
+
+.hub-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(0.375rem, 1.25vw, 0.875rem);
+}
+
+.hub-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(175px, 245px) minmax(80px, 1fr) auto;
+  align-items: stretch;
+  column-gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.hub-side-rail-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: space-between;
+  row-gap: clamp(0.375rem, 1.2vh, 0.75rem);
+}
+
+.garage-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.garage-dock-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: clamp(0.25rem, 0.9vh, 0.5rem);
+}
+
+.garage-dock-header-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(0.375rem, 1.2vw, 0.875rem);
+}
+
+.garage-carousel-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  column-gap: clamp(0.25rem, 0.8vw, 0.5rem);
+}
+
+.garage-fleet-track-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(134px, 148px);
+  column-gap: clamp(0.35rem, 0.8vw, 0.5rem);
+}
+
+.garage-skins-grid {
+  display: grid;
+  grid-template-columns: minmax(172px, 1.25fr) repeat(4, minmax(144px, 1fr));
+  column-gap: clamp(0.35rem, 0.8vw, 0.5rem);
+}
+
+.garage-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(105px, 1fr)) repeat(3, minmax(122px, 1.15fr));
+  column-gap: clamp(0.35rem, 0.8vw, 0.5rem);
+  align-items: stretch;
+}
+
+.desktop-garage-grid {
+  display: grid;
+  grid-template-columns: minmax(276px, 316px) minmax(220px, 1fr) minmax(308px, 352px);
+  align-items: stretch;
+  column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warn-blink,
+  .wx-snow-dot,
+  .wx-sand-streak,
+  .wx-rain-streak,
+  .wx-star,
+  .rotate-phone-anim,
+  .rotate-radar-pulse {
+    animation: none;
+  }
+  .cinema-bar {
+    transition: none;
+  }
+}
+
+
+

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Sky Dominion: Su-30MKI Combat Simulator",
+  "description": "Ultra-realistic 3D fighter jet and naval strike combat simulator featuring the Su-30MKI, dynamic weather with cockpit glass rain, fluid ocean hull wakes, and directed crash cinematics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
